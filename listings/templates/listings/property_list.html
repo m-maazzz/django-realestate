@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="text" name="q" class="form-control" placeholder="Search by title or address" value="{{ request.GET.q }}">
+    </div>
+    <div class="col-md-3">
+      <input type="number" name="min_price" class="form-control" placeholder="Min price" value="{{ request.GET.min_price }}">
+    </div>
+    <div class="col-md-3">
+      <input type="number" name="max_price" class="form-control" placeholder="Max price" value="{{ request.GET.max_price }}">
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Search</button>
+    </div>
+  </form>
+
+  <div class="row">
+    {% for prop in properties %}
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          {% if prop.images.first %}
+          <img src="{{ prop.images.first.image.url }}" class="card-img-top" alt="{{ prop.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ prop.title }}</h5>
+            <p class="card-text">{{ prop.address }}</p>
+            <p><strong>₹{{ prop.price|floatformat:0 }}</strong></p>
+            <a href="{% url 'property_detail_cbv' prop.id %}" class="btn btn-sm btn-outline-primary">View</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No properties found.</p>
+    {% endfor %}
+  </div>
+  <div class="d-flex justify-content-center mt-4">
+  <nav>
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+      {% endif %}
+      <li class="page-item disabled"><a class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</a></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</div>
+
+</div>
+{% endblock %}

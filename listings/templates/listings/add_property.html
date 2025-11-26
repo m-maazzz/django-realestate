@@ -1,0 +1,14 @@
+<div class="container mt-4">
+  <h2>Add New Property</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    
+    <div class="mb-3">
+      <label for="images">Upload Property Images</label>
+      <input type="file" name="images" id="images" multiple class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Property</button>
+  </form>
+</div>

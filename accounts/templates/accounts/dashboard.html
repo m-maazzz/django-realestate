@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agent Dashboard</h2>
+<p>Welcome {{ request.user.username }}!</p>
+
+<h3>Your Properties</h3>
+<div class="properties">
+  {% for property in properties %}
+    <div class="property-card">
+      <img src="{{ property.main_image.url }}" alt="{{ property.title }}">
+      <h4>{{ property.title }}</h4>
+      <p>{{ property.price|floatformat:0 }} INR</p>
+      <a href="{% url 'property_edit' property.id %}">Edit</a>
+    </div>
+  {% empty %}
+    <p>No properties listed yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

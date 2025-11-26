@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>Edit Property</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    
+    <div class="mb-3">
+      <label for="images">Add More Images</label>
+      <input type="file" name="images" id="images" multiple class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Property</button>
+  </form>
+
+  <hr>
+  <h4>Existing Images</h4>
+  <div class="row">
+    {% for image in images %}
+      <div class="col-md-3 mb-3 text-center">
+        <img src="{{ image.image.url }}" class="img-fluid rounded shadow-sm" alt="">
+        <form method="POST" action="{% url 'delete_property_image' image.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm btn-danger mt-2">Delete</button>
+        </form>
+      </div>
+    {% empty %}
+      <p>No images uploaded yet.</p>
+    {% endfor %}
+  </div>
+</div>

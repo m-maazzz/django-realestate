@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+
+# Byte-compiled / distribution
+build/
+dist/
+*.egg-info/
+
+# Django
+*.sqlite3
+/media/
+staticfiles/
+.DS_Store
+
+# Environment
+.env
+.env.* 
+secrets.json
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
+venv
+/venv
+
+# Coverage
+htmlcov/
+.coverage

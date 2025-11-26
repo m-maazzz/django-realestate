@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Favorites</h2>
+<div class="favorites-list">
+  {% if favorite_properties %}
+    {% for property in favorite_properties %}
+      <div class="property-card">
+        <img src="{{ property.main_image.url }}" alt="{{ property.title }}">
+        <h3>{{ property.title }}</h3>
+        <p>{{ property.price|floatformat:0 }} INR</p>
+        <form action="{% url 'toggle_favorite' property.id %}" method="post">
+          {% csrf_token %}
+          <button class="btn btn-danger">Remove from Favorites</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>You have no favorite properties yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
